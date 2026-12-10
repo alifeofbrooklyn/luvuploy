@@ -261,6 +261,10 @@ body::after{content:"";position:fixed;inset:0;z-index:58;pointer-events:none;opa
 @keyframes memin{from{opacity:0;transform:translateY(16px) scale(.97)}}
 .qnav{display:flex;justify-content:flex-end;margin-top:16px}
 .qend{text-align:center}
+.qname{text-align:center}.qname h3{margin:4px 0 6px;font-size:clamp(20px,5vw,26px)}.qname p{color:var(--soft);margin:0 0 16px}
+.qname input{display:block;width:100%;max-width:320px;margin:0 auto 16px;padding:13px 16px;border-radius:14px;border:2px solid var(--gold);background:rgba(255,255,255,.85);color:#4a2a08;font:inherit;font-size:16px;text-align:center;-webkit-appearance:none;appearance:none;outline:none;transition:box-shadow .2s}
+.qname input:focus{box-shadow:0 0 0 4px rgba(255,190,40,.35)}
+.qname.shake input{animation:nshake .4s}@keyframes nshake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .qend .res{font-size:clamp(52px,11vw,84px);font-weight:700;line-height:1;color:var(--gold2);margin:6px 0}
 .qend .score{justify-content:center;margin:14px 0}
 .qend .score svg{width:clamp(20px,6.5vw,30px);height:clamp(20px,6.5vw,30px)}
@@ -610,7 +614,7 @@ const QS=[
 const YES=['ถูกต้อง! เก่งมากที่ร้าก','จำได้แม่นมาก!','เย้ ถูกแล้ว ได้ดอกทานตะวันไป 1 ดอก','ใช่เลย! ความจำดีสุด ๆ'];
 const NOPE=['ไม่เป็นไรน้า ไอจำให้','เกือบแล้ว! มาดูกันว่าเป็นที่ไหน','อุ๊ย ไม่ใช่น้า แต่ไอจำได้นะ'];
 const TH='กขคง',SFI='<svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#sf"/></svg>';
-const quiz=$('quiz'),garden=$('garden');let qi=0,score=0,order=[],streak=0;
+const quiz=$('quiz'),garden=$('garden');let qi=0,score=0,order=[],streak=0,player='';
 /* also send every answer to a Google Form, so answers are kept from any host with no sign-in */
 const GFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLScKHEcqzDaDoxcp1wEDWWSsvxQrCG24x3vOwPFHUp8Zcz0Vhw/formResponse',entry:'entry.344073902'}; /* url: https://docs.google.com/forms/d/e/<id>/formResponse, entry: entry.<number> */
 const RUN_ID=()=>DB.cur?DB.cur.startedAt:'';
@@ -622,10 +626,10 @@ const DB={runs:null,cur:null,chain:Promise.resolve(),ref:null,
   const id=await u.id();if(!id)return null;this.ref=db.doc('answers/'+id);
   const snap=await this.ref.get();if(snap.metadata&&snap.metadata.fromCache)return null;
   const d=snap.exists?snap.data():null;this.runs=d&&Array.isArray(d.runs)?d.runs.slice():[];return this.ref}catch(e){return null}},
- start(){this.cur={startedAt:new Date().toISOString(),answers:[],score:0,total:QS.length,done:false}},
+ start(){this.cur={name:player,startedAt:new Date().toISOString(),answers:[],score:0,total:QS.length,done:false}},
  log(Q,picked,right){if(!this.cur)this.start();this.cur.answers.push({q:Q.q,picked,correct:Q.a,right});this.cur.score=score;this.cur.done=this.cur.answers.length===QS.length;if(this.cur.done)this.cur.finishedAt=new Date().toISOString();
-  const n=this.cur.answers.length;gsend(`รอบ ${new Date(this.cur.startedAt).toLocaleString('th-TH')} | ข้อ ${n}/${QS.length} | ${Q.q} | ตอบ: ${picked} | ${right?'✅ ถูก':'❌ ผิด (เฉลย: '+Q.a+')'} | คะแนนตอนนี้ ${score}`);
-  if(this.cur.done)gsend(`🌻 จบรอบ ${new Date(this.cur.startedAt).toLocaleString('th-TH')} | ได้ ${score}/${QS.length} คะแนน`);
+  const n=this.cur.answers.length;gsend(`${player} | รอบ ${new Date(this.cur.startedAt).toLocaleString('th-TH')} | ข้อ ${n}/${QS.length} | ${Q.q} | ตอบ: ${picked} | ${right?'✅ ถูก':'❌ ผิด (เฉลย: '+Q.a+')'} | คะแนนตอนนี้ ${score}`);
+  if(this.cur.done)gsend(`${player} | 🌻 จบรอบ ${new Date(this.cur.startedAt).toLocaleString('th-TH')} | ได้ ${score}/${QS.length} คะแนน`);
   this.save()},
  save(){const snap=JSON.parse(JSON.stringify(this.cur));this.chain=this.chain.then(async()=>{
   if(!this.ref&&!(await (this.ready||(this.ready=this.init()))))return;
@@ -669,7 +673,16 @@ function end(){const all=QS.length,msg=score===all?'จำได้ครบท�
  quiz.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});
  if(score>=all-3&&run){const r=quiz.getBoundingClientRect();for(let i=0;i<4;i++)setTimeout(()=>firework(rnd(r.left,r.right),rnd(r.top,r.top+200)),i*350)}
  $('qr').addEventListener('click',()=>{qi=0;score=0;streak=0;DB.cur=null;resetGarden();ask()})}
-ask();
+function intro(){let saved='';try{saved=localStorage.getItem('qname')||''}catch(e){}
+ quiz.innerHTML=`<div class="qname"><div class="qday">ก่อนเริ่มเกม</div><h3>ใส่ชื่อก่อนน้า 🌻</h3><p>ใครกำลังมาเล่นเกมทายใจอยู่เอ่ย</p>
+  <input id="qnm" type="text" maxlength="40" autocomplete="nickname" enterkeyhint="go" placeholder="พิมพ์ชื่อตรงนี้" aria-label="ชื่อ">
+  <button class="btn" id="qgo"><span class="lbl">เริ่มเล่นเลย</span></button></div>`;
+ const inp=$('qnm'),box=quiz.querySelector('.qname');inp.value=saved;
+ const go=()=>{const v=inp.value.trim().replace(/\s+/g,' ');if(!v){box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');inp.focus();return}
+  player=v;try{localStorage.setItem('qname',v)}catch(e){}inp.blur();gsend(`${player} | 👋 เริ่มเล่นเกมทายใจ`);ask()};
+ $('qgo').addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+ quiz.classList.remove('enter');void quiz.offsetWidth;quiz.classList.add('enter')}
+intro();
 
 /* ---------- reveal ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.2});
