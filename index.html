@@ -611,6 +611,11 @@ const YES=['ถูกต้อง! เก่งมากที่ร้าก','
 const NOPE=['ไม่เป็นไรน้า ไอจำให้','เกือบแล้ว! มาดูกันว่าเป็นที่ไหน','อุ๊ย ไม่ใช่น้า แต่ไอจำได้นะ'];
 const TH='กขคง',SFI='<svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#sf"/></svg>';
 const quiz=$('quiz'),garden=$('garden');let qi=0,score=0,order=[],streak=0;
+/* also send every answer to a Google Form, so answers are kept from any host with no sign-in */
+const GFORM={url:'https://docs.google.com/forms/d/e/1FAIpQLScKHEcqzDaDoxcp1wEDWWSsvxQrCG24x3vOwPFHUp8Zcz0Vhw/formResponse',entry:'entry.344073902'}; /* url: https://docs.google.com/forms/d/e/<id>/formResponse, entry: entry.<number> */
+const RUN_ID=()=>DB.cur?DB.cur.startedAt:'';
+function gsend(text){if(!GFORM.url||!GFORM.entry)return;const b=new URLSearchParams();b.append(GFORM.entry,text);
+ try{fetch(GFORM.url,{method:'POST',mode:'no-cors',body:b,keepalive:true}).catch(()=>{try{navigator.sendBeacon&&navigator.sendBeacon(GFORM.url,b)}catch(e){}})}catch(e){}}
 /* save answers to the artifact db: one doc per viewer at answers/<id>, holding their last 30 plays */
 const DB={runs:null,cur:null,chain:Promise.resolve(),ref:null,
  async init(){try{if(!window.claude||!claude.use)return null;const db=await claude.use('db'),u=await claude.use('user');if(!db||!u)return null;
@@ -618,7 +623,10 @@ const DB={runs:null,cur:null,chain:Promise.resolve(),ref:null,
   const snap=await this.ref.get();if(snap.metadata&&snap.metadata.fromCache)return null;
   const d=snap.exists?snap.data():null;this.runs=d&&Array.isArray(d.runs)?d.runs.slice():[];return this.ref}catch(e){return null}},
  start(){this.cur={startedAt:new Date().toISOString(),answers:[],score:0,total:QS.length,done:false}},
- log(Q,picked,right){if(!this.cur)this.start();this.cur.answers.push({q:Q.q,picked,correct:Q.a,right});this.cur.score=score;this.cur.done=this.cur.answers.length===QS.length;if(this.cur.done)this.cur.finishedAt=new Date().toISOString();this.save()},
+ log(Q,picked,right){if(!this.cur)this.start();this.cur.answers.push({q:Q.q,picked,correct:Q.a,right});this.cur.score=score;this.cur.done=this.cur.answers.length===QS.length;if(this.cur.done)this.cur.finishedAt=new Date().toISOString();
+  const n=this.cur.answers.length;gsend(`รอบ ${new Date(this.cur.startedAt).toLocaleString('th-TH')} | ข้อ ${n}/${QS.length} | ${Q.q} | ตอบ: ${picked} | ${right?'✅ ถูก':'❌ ผิด (เฉลย: '+Q.a+')'} | คะแนนตอนนี้ ${score}`);
+  if(this.cur.done)gsend(`🌻 จบรอบ ${new Date(this.cur.startedAt).toLocaleString('th-TH')} | ได้ ${score}/${QS.length} คะแนน`);
+  this.save()},
  save(){const snap=JSON.parse(JSON.stringify(this.cur));this.chain=this.chain.then(async()=>{
   if(!this.ref&&!(await (this.ready||(this.ready=this.init()))))return;
   const i=this.runs.findIndex(r=>r.startedAt===snap.startedAt);if(i>=0)this.runs[i]=snap;else this.runs.push(snap);
