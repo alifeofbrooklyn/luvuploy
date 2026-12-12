@@ -91,7 +91,7 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
 .kicker{font-size:clamp(18px,3vw,26px);background:linear-gradient(90deg,var(--soft) 30%,var(--gold2) 50%,var(--soft) 70%);background-size:300% 100%;
  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
 @keyframes shine{from{background-position:100% 0}to{background-position:-100% 0}}
-#hero h1{font-size:clamp(64px,16vw,140px);color:var(--gold2);margin:0;text-shadow:0 6px 0 var(--shade),0 18px 40px rgba(255,140,0,.35)}
+#hero h1{font-size:clamp(64px,16vw,140px);color:var(--gold2);margin:0;-webkit-text-stroke:2px rgba(122,62,6,.55);paint-order:stroke fill;text-shadow:0 2px 0 #fff3c4,0 6px 0 var(--shade),0 10px 0 rgba(122,62,6,.35),0 22px 40px rgba(255,140,0,.4)}
 .ch{display:inline-block;opacity:0;transform:translateY(-120px) rotate(-20deg) scale(.4)}
 .go .ch{animation:drop 1s cubic-bezier(.2,1.6,.4,1) forwards,bob 3s ease-in-out infinite;animation-delay:calc(1.4s + var(--i)*.12s),calc(2.6s + var(--i)*.2s)}
 @keyframes drop{to{opacity:1;transform:none}}
@@ -147,8 +147,9 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .next strong{color:var(--gold2)}
 
 /* ---------- timeline ---------- */
-#days h2.t{font-size:clamp(30px,5vw,46px);text-align:center;margin-bottom:8px}
-#days .sub{text-align:center;color:var(--soft);margin:0 0 40px}
+#days h2.t{line-height:1.3;font-size:clamp(30px,5vw,46px);text-align:center;margin-bottom:8px}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}.nw{white-space:nowrap;display:inline-block}
+#days .sub{text-align:center;color:var(--soft);margin:0 auto 18px;max-width:30ch}
 .tl{position:relative;max-width:980px;margin:0 auto}
 .tl .vine{position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;border-radius:6px;background:var(--line)}
 .tl .vine i{position:absolute;inset:0 0 auto;height:0;border-radius:6px;background:linear-gradient(var(--leaf),#7cc25d)}
@@ -298,11 +299,11 @@ body::after{content:"";position:fixed;inset:0;z-index:58;pointer-events:none;opa
 .wax svg{width:32px}
 .wax.on{animation:stamp .55s cubic-bezier(.3,1.5,.5,1) forwards}
 @keyframes stamp{0%{opacity:0;transform:scale(3) rotate(-30deg)}65%{opacity:1;transform:scale(.88) rotate(-6deg)}100%{opacity:1;transform:scale(1) rotate(-12deg)}}
-.qnote{text-align:center;font-size:.8rem;opacity:.6;margin:14px auto 0;max-width:34ch}
-.garden{max-width:660px;margin:0 auto 16px;position:relative;height:104px;display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,1vw,8px);
+.qnote{text-align:center;font-size:.8rem;opacity:.6;margin:14px auto 0;max-width:34ch;padding:0 40px}
+.garden{max-width:660px;margin:0 auto 16px;position:relative;height:54px;transition:height .6s cubic-bezier(.2,1.3,.4,1);display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,1vw,8px);
  border-bottom:10px solid var(--leaf);border-radius:0 0 10px 10px;background:linear-gradient(transparent 70%,rgba(95,168,87,.15))}
-.garden .gh{position:absolute;left:0;right:0;top:44%;text-align:center;color:var(--soft);font-size:14px;transition:opacity .4s}
-.garden.has .gh{opacity:0}
+.garden .gh{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--soft);font-size:14px;transition:opacity .4s}
+.garden.has .gh{opacity:0}.garden.has{height:92px}
 .plant{position:relative;width:clamp(26px,8vw,46px);height:var(--h)}
 .plant i{position:absolute;left:50%;bottom:0;width:4px;margin-left:-2px;height:100%;border-radius:3px;background:linear-gradient(90deg,#2f6a2b,#5aa14a);transform-origin:bottom;animation:growS .7s cubic-bezier(.3,1.2,.5,1) both}
 .plant i::before,.plant i::after{content:"";position:absolute;width:16px;height:9px;background:#4d943f;border-radius:0 100% 0 100%;bottom:38%;left:3px}
@@ -387,17 +388,17 @@ body::after{content:"";position:fixed;inset:0;z-index:58;pointer-events:none;opa
 
 
 <section id="days" class="band">
- <h2 class="t">มาเล่นเกมทายใจกันที่ร้าก</h2>
- <p class="sub">จำได้ไหมว่าเราไปไหน ทำอะไรกันมาบ้าง ตอบถูกได้ดอกทานตะวัน 1 ดอก</p>
+ <h2 class="t"><span class="nw">มาเล่นเกมทายใจ</span> <span class="nw">กันที่ร้าก</span></h2>
+ <p class="sub"><span class="nw">จำได้ไหมว่าเราไปไหน</span> <span class="nw">ทำอะไรกันมาบ้าง</span> <span class="nw">ตอบถูกได้ดอกทานตะวัน 1 ดอก 🌻</span></p>
  <div class="garden" id="garden" aria-label="สวนดอกทานตะวันจากคำตอบที่ถูก"><span class="gh">ตอบถูกแล้วดอกทานตะวันจะงอกตรงนี้นะ</span></div>
  <div class="quiz" id="quiz" aria-live="polite"></div>
- <p class="qnote">คำตอบของหนูจะถูกบันทึกไว้ให้ไอเก็บเป็นความทรงจำนะ 💛</p>
+ <p class="qnote"><span class="nw">คำตอบของหนูจะถูกบันทึกไว้</span> <span class="nw">ให้ไอเก็บเป็นความทรงจำนะ 💛</span></p>
 </section>
 
 <section id="final" class="band">
  <svg class="bq" id="bq" viewBox="0 0 400 330" aria-hidden="true"></svg>
  <h2>ครบ 1 เดือนแล้ว<br><span>มาเบล</span></h2>
- <p>ขอบคุณที่บินมาหากันนะครับ ขอให้เดือนต่อ ๆ ไปมีแต่ดอกทานตะวันบานเต็มทุ่งแบบนี้ไปด้วยกัน</p>
+ <p><span class="nw">ขอบคุณที่บินมาหากันนะ</span> <span class="nw">ขอให้เดือนต่อ&#8288;ๆ&nbsp;ไป</span><span class="nw">มีแต่ดอกทานตะวัน</span><span class="nw">บานเต็มทุ่งแบบนี้</span><span class="nw">ไปด้วยกัน</span></p>
  <button class="btn" id="hold"><span class="fill"></span><span class="lbl" id="holdLbl">กดค้างไว้ให้ดอกไม้บาน</span></button>
  <span class="hint" id="holdHint">กดค้างจนแถบเต็มนะ</span>
 </section>
