@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>มาเบล</title>
-<meta name="claude:search" content="An interactive one-month anniversary gift set in a 3D sunflower field. Drag the sun up to start the day and the field blooms, with a name built from sunflowers. Scroll through a love letter written on the sunset sky, play a ten-question memory game that flips illustrated cards, then hold a button under a full moon so lights gather into a heart with fireworks. Also a love letter, trivia quiz, scrapbook and greeting card in Thai.">
+<meta name="claude:search" content="An interactive gift website set in a 3D sunflower field. Drag the sun up to start the day and the field blooms around a name built from sunflowers. Scroll from morning into sunset, play a ten-question memory game that flips illustrated cards, then hold a button under a full moon so lights gather into a heart with fireworks. Also an anniversary surprise, trivia quiz, scrapbook and greeting card in Thai.">
 <meta name="theme-color" content="#0a0f2e">
-<meta property="og:type" content="website"><meta property="og:title" content="สำหรับ มาเบล"><meta property="og:description" content="Happy 1st Month Anniversary">
+<meta property="og:type" content="website"><meta property="og:title" content="สำหรับ มาเบล">
 <meta property="og:url" content="https://alifeofbrooklyn.github.io/luvuploy/"><meta property="og:image" content="https://alifeofbrooklyn.github.io/luvuploy/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <style>
 /* Playpen Sans Thai, SIL Open Font License 1.1 (openfontlicense.org), cut down to the letters used here */
@@ -41,18 +41,12 @@ main{position:relative;z-index:1}section{position:relative}
 
 /* ---- morning ---- */
 #hero{height:100vh;height:100svh;min-height:520px}
-#arch{position:fixed;left:0;top:0;width:min(86vw,420px);overflow:visible;will-change:transform;pointer-events:none}#arch text{font-size:23px;font-weight:700;letter-spacing:.3px;fill:#fffbe9;paint-order:stroke;stroke:rgba(16,60,120,.30);stroke-width:5px;stroke-linejoin:round;opacity:0}.up #arch text{animation:archIn 1.6s 1.5s cubic-bezier(.2,.8,.2,1) both}@keyframes archIn{from{opacity:0;letter-spacing:-5px}to{opacity:1;letter-spacing:.3px}}
 .scroll{position:absolute;left:0;right:0;bottom:calc(22px + var(--s));text-align:center;font-weight:700;font-size:17px;opacity:0;pointer-events:none}.scroll span{display:inline-block;padding:9px 20px;border-radius:99px;background:rgba(58,29,8,.72);color:#fff3cf}.scroll svg{display:block;width:30px;margin:2px auto 0;color:#fff;animation:nod 1.6s ease-in-out infinite;filter:drop-shadow(0 1px 3px rgba(40,20,0,.7))}@keyframes nod{50%{transform:translateY(7px)}}.up .scroll{animation:fadeUp .9s 3.2s both}@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .scroll span,.scroll svg{transition:opacity .45s}.moving .scroll span,.moving .scroll svg{opacity:0}
 .flatname,.flatheart{display:none}
 
-/* ---- the letter, written on the sky ---- */
-#letter{padding:58vh 0 24vh;padding:58svh 0 24svh}#lines{width:min(88vw,640px);margin:auto}
-#lines p{font-size:clamp(26px,7.1vw,42px);font-weight:600;line-height:1.620;text-align:center;text-wrap:balance;margin:0 0 1.050em;color:#fffaf0;text-shadow:0 1px 3px rgba(50,12,60,.75),0 2px 20px rgba(50,12,70,.80)}#lines span{display:inline-block}
-#lines .hi{font-size:clamp(54px,16vw,96px);font-weight:800;line-height:1.3;margin-bottom:.5em}#lines .q{font-size:clamp(34px,9.8vw,62px);font-weight:800;line-height:1.480;color:#ffe27a;margin:1.1em 0;text-shadow:0 2px 3px rgba(90,20,30,.55),0 0 36px rgba(255,150,40,.55)}#lines .sig{font-size:clamp(32px,9vw,54px);font-weight:800;margin:1.3em 0 0}
-
 /* ---- the game ---- */
-#game{padding:8vh 0 9vh;overflow:hidden;overflow:clip visible}.ghead{width:min(90vw,620px);margin:0 auto 26px;text-align:center}.ghead h2{font-size:clamp(35px,10.2vw,62px);font-weight:800;line-height:1.3;color:#ffe08a;text-shadow:0 3px 0 rgba(58,20,60,.55),0 4px 30px rgba(20,8,60,.6)}.ghead h2 span{display:inline-block}.ghead p{margin-top:12px;font-size:17px;text-shadow:0 1px 10px rgba(14,8,50,.9)}
+#game{padding:8vh 0 9vh;overflow:hidden;overflow:clip visible}.ghead{width:min(90vw,620px);margin:0 auto 26px;text-align:center}.ghead p{font-size:clamp(18px,5vw,22px);font-weight:700;line-height:1.7;text-shadow:0 1px 10px rgba(14,8,50,.9)}
 #stage{width:min(92vw,430px);margin:auto}
 .go{display:block;width:100%;min-height:58px;padding:10px 22px;border-radius:20px;font-size:20px;font-weight:800;color:var(--ink);background:linear-gradient(#ffdc62,#ffb820);box-shadow:0 6px 0 #b8690a,0 12px 26px rgba(10,4,30,.4);transition:transform .12s,box-shadow .12s}.go:active{transform:translateY(5px);box-shadow:0 1px 0 #b8690a,0 4px 10px rgba(10,4,30,.4)}.go.ghost{background:var(--cream);box-shadow:0 6px 0 #c79a5a,0 12px 26px rgba(10,4,30,.4)}
 #gate{position:relative;margin-top:112px;padding:28px 22px 22px;border-radius:30px;background:var(--paper);color:var(--ink);text-align:center;box-shadow:0 10px 0 #d9a24a,0 26px 60px rgba(8,4,40,.5)}#gate h3{font-size:28px;font-weight:800;line-height:1.35}#gate label{display:block;color:var(--ink2);margin:2px 0 14px}#gate input{width:100%;height:58px;border-radius:18px;border:2.5px solid #e9c27a;background:#fff;text-align:center;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:14px}#gate input::placeholder{color:#a98a62;font-weight:500}#gate input:focus{outline:0;border-color:var(--sun2);box-shadow:0 0 0 4px rgba(255,190,40,.4)}#gate .note{margin-top:16px;font-size:14.5px;line-height:1.55;color:var(--ink2);text-wrap:balance}.duo{position:absolute;left:0;right:0;top:-105px;pointer-events:none}.duo svg{width:186px;overflow:visible}
@@ -82,16 +76,15 @@ main{position:relative;z-index:1}section{position:relative}
 
 /* ---- full moon ---- */
 #finale{height:100vh;height:100svh;min-height:600px;margin-top:12vh;display:flex;flex-direction:column;justify-content:space-between;text-align:center;overflow:hidden}
-.ftop{padding-top:calc(26px + env(safe-area-inset-top,0px));transition:opacity .9s,transform .9s}.ftop h2{line-height:1.25;text-shadow:0 2px 22px rgba(4,8,40,.8)}.ftop span{display:block;font-size:clamp(25px,7vw,38px);font-weight:700}.ftop b{display:block;font-size:clamp(40px,min(15vw,18vh),88px);font-weight:800;color:#ffe27a}
-.fbot{padding:0 20px;margin-top:auto}.fbot p:first-child{width:min(88vw,520px);margin:0 auto 16px;font-size:clamp(16px,4.550vw,21px);font-weight:600;line-height:1.7;text-shadow:0 1px 3px rgba(4,8,40,.9),0 1px 16px rgba(4,8,40,.95);transition:opacity .9s}.show .ftop,.show .fbot p:first-child{opacity:0}.show .ftop{transform:translateY(-14px)}
+.fbot{padding:0 20px;margin-top:auto}.fbot p:first-child{width:min(88vw,520px);margin:0 auto 16px;font-size:clamp(16px,4.550vw,21px);font-weight:600;line-height:1.7;text-shadow:0 1px 3px rgba(4,8,40,.9),0 1px 16px rgba(4,8,40,.95);transition:opacity .9s}.show .fbot p:first-child{opacity:0}
 #hold{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:min(340px,88vw);min-height:68px;padding:8px 22px 8px 14px;border-radius:99px;overflow:hidden;isolation:isolate;font-size:19px;font-weight:800;color:var(--ink);background:var(--cream);box-shadow:0 6px 0 #c79a5a,0 14px 40px rgba(4,4,36,.55);touch-action:none;-webkit-touch-callout:none}#hold.on{transform:translateY(4px);box-shadow:0 2px 0 #c79a5a,0 0 46px rgba(255,200,70,.65)}#hold .fill{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#ffb820,#ffdc62);transform:scaleX(var(--h,0));transform-origin:left}#hold svg{width:48px;height:48px;flex:none;transform:rotate(calc(var(--h,0)*220deg)) scale(calc(.85 + var(--h,0)*.35))}#hold b{line-height:1.3}
 #hh{margin-top:12px;font-size:15px;font-weight:600;min-height:1.650em;text-shadow:0 1px 8px rgba(4,8,40,.95)}footer{padding:10px 0 calc(16px + var(--s));font-size:14.5px;font-weight:600;color:#ffe9b8;text-shadow:0 1px 8px rgba(4,8,40,.95)}
 
-@media (min-width:760px){#opts{gap:14px}#stage{width:460px}#album{padding-left:calc(50vw - 150px);padding-right:calc(50vw - 150px)}#album article{width:300px;height:424px}.ghead p{font-size:19px}#lines{width:720px}}
+@media (min-width:760px){#opts{gap:14px}#stage{width:460px}#album{padding-left:calc(50vw - 150px);padding-right:calc(50vw - 150px)}#album article{width:300px;height:424px}}
 @media (max-height:600px){.ghead{margin-bottom:14px}.opt{min-height:64px;font-size:15.5px}#tray{margin-bottom:9px}#deck{margin-bottom:11px}#pop{gap:8px}.go{min-height:52px}}
 
 /* ---- phones without WebGL2: painted skies instead ---- */
-.flat #gl,.flat #arch{display:none}.flat body,body.flat{background:linear-gradient(#2f86d8,#bfe5fb 12%,#ffcf9a 18%,#d9607e 24%,#a8437f 33%,#54358f 48%,#1a1f5a 70%,#060b2c)}.flat .flatname{display:block;position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(84px,27vw,190px);font-weight:800;line-height:1.2;color:#ffc62e;text-shadow:0 3px 0 #e08a0a,0 6px 0 #b8600a,0 14px 30px rgba(40,60,90,.4)}.flat .flatname::before{content:"Happy 1st Month Anniversary";display:block;font-size:clamp(20px,5.6vw,32px);font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(20,60,110,.6)}.flat #hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:var(--row) center bottom/auto 100% repeat-x}.flat .scroll{z-index:1}.flat .flatheart{display:block;height:34vh;background:var(--heart) center/contain no-repeat;transform:scale(.2);opacity:0;transition:transform 1.4s cubic-bezier(.2,1.3,.4,1),opacity .6s}.flat .show .flatheart{transform:none;opacity:1}.flat #cover::before{display:none}.flat #cover{background:linear-gradient(#15153f,#5a3468 46%,#e07a50 58%,#3a2450 60%,#0d1a12)}.flat #sun::before{content:"";position:absolute;inset:34px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 50px 20px rgba(255,170,70,.7)}
+.flat #gl{display:none}.flat body,body.flat{background:linear-gradient(#2f86d8,#bfe5fb 12%,#ffcf9a 18%,#d9607e 24%,#a8437f 33%,#54358f 48%,#1a1f5a 70%,#060b2c)}.flat .flatname{display:block;position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(84px,27vw,190px);font-weight:800;line-height:1.2;color:#ffc62e;text-shadow:0 3px 0 #e08a0a,0 6px 0 #b8600a,0 14px 30px rgba(40,60,90,.4)}.flat #hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:var(--row) center bottom/auto 100% repeat-x}.flat .scroll{z-index:1}.flat .flatheart{display:block;height:34vh;background:var(--heart) center/contain no-repeat;transform:scale(.2);opacity:0;transition:transform 1.4s cubic-bezier(.2,1.3,.4,1),opacity .6s}.flat .show .flatheart{transform:none;opacity:1}.flat #cover::before{display:none}.flat #cover{background:linear-gradient(#15153f,#5a3468 46%,#e07a50 58%,#3a2450 60%,#0d1a12)}.flat #sun::before{content:"";position:absolute;inset:34px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 50px 20px rgba(255,170,70,.7)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}#sun i{opacity:.8;transform:scale(1.2)}#sun svg path{opacity:1}}
 </style>
@@ -114,16 +107,13 @@ main{position:relative;z-index:1}section{position:relative}
 
 <main id="main">
  <section id="hero">
-  <h1 class="vh">Happy 1st Month Anniversary มาเบล</h1>
-  <svg id="arch" viewBox="-170 -150 340 180" aria-hidden="true"><path id="archP" d="M-122 0A122 122 0 0 1 122 0" fill="none"/><text text-anchor="middle"><textPath href="#archP" startOffset="50%">Happy 1st Month Anniversary</textPath></text></svg>
+  <h1 class="vh">มาเบล</h1>
   <p class="flatname" aria-hidden="true">มาเบล</p>
-  <p class="scroll"><span>เลื่อนลงมาอ่านนะ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l7 6l7-6M5 13l7 6l7-6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+  <p class="scroll"><span>เลื่อนลงมาเล่นเกมกัน</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l7 6l7-6M5 13l7 6l7-6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
  </section>
 
- <section id="letter" aria-label="จดหมายถึงมาเบล"><div id="lines"></div></section>
-
- <section id="game" aria-labelledby="gt">
-  <div class="ghead"><h2 id="gt"><span>มาเล่นเกมทายใจ</span> <span>กันที่ร้าก</span></h2><p>จำได้ไหมว่าเราไปไหน ทำอะไรกันมาบ้าง <span class="nw">ตอบถูกได้ดอกทานตะวัน 1 ดอก</span></p></div>
+ <section id="game" aria-label="เกมทายใจ">
+  <div class="ghead"><p>จำได้ไหมว่าเราไปไหน ทำอะไรกันมาบ้าง <span class="nw">ตอบถูกได้ดอกทานตะวัน 1 ดอก</span></p></div>
   <div id="stage">
    <form id="gate" autocomplete="off" novalidate>
     <div class="duo" aria-hidden="true"><svg viewBox="0 0 220 96"><g id="duoArt"></g></svg></div>
@@ -146,8 +136,7 @@ main{position:relative;z-index:1}section{position:relative}
   </div>
  </section>
 
- <section id="finale" aria-labelledby="ft">
-  <div class="ftop"><h2 id="ft"><span>ครบ 1 เดือนแล้ว</span><b>มาเบล</b></h2></div>
+ <section id="finale" aria-label="พระจันทร์เต็มดวง">
   <div class="flatheart" aria-hidden="true"></div>
   <div class="fbot"><p><span class="nw">ขอบคุณที่บินมาหากันนะ</span> <span class="nw">ขอให้เดือนต่อๆ ไป</span><span class="nw">มีแต่ดอกทานตะวันบานเต็มทุ่ง</span><span class="nw">แบบนี้ไปด้วยกัน</span></p>
    <button id="hold"><span class="fill"></span><svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#sfl" transform="scale(1.3)"/></svg><b>กดค้างไว้ให้ดอกไม้บาน</b></button><p id="hh">กดค้างจนแถบเต็มนะ</p></div>
@@ -845,21 +834,12 @@ const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=c
 const outC=t=>1-Math.pow(1-t,3),inOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,backO=t=>{const c=1.5;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},spring=t=>t<=0?0:1-Math.exp(-4.4*t)*Math.cos(7.4*t);
 const rand=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement,body=document.body;
-const FONT='"Playpen Sans Thai"',hasSeg=typeof Intl!=='undefined'&&Intl.Segmenter;
-const words=s=>hasSeg?[...new Intl.Segmenter('th',{granularity:'word'}).segment(s)].map(x=>x.segment):s.split(/(\s+)/);
+const FONT='"Playpen Sans Thai"';
 $('#defs').innerHTML=DEFS;
 const uri=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
 const SF=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="${PX(16,14,39,7.4,.5)}" fill="#f29a0a"/><path d="${PX(16,14,37,6.8)}" fill="#ffc62e"/><circle r="16.500" fill="#4a2408"/></g>`;
 root.style.setProperty('--seed',uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200"><g fill="#ffc45a">${Array.from({length:300},(_,i)=>{const r=5.6*Math.sqrt(i+1),a=i*2.39996;return `<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="${(1+r/62).toFixed(1)}"/>`}).join('')}</g></svg>`));
 root.style.setProperty('--bud',uri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 80 80">${SF(0,0,1)}</svg>`));
-
-/* ---------- words on the sky ---------- */
-const LINES=[['hi','มาเบล'],['','ย้อนนึกถึงวันแรกที่ไอไปรับหนูที่สนามบินดอนเมือง'],['','จำได้เลยว่าวินาทีแรกที่เห็นหนูเดินออกมา'],['','ใจไอเต้นแรงจนทำตัวไม่ถูก ล่กไปหมดเลย'],['','หนูน่ารักมากกก ตัวเล็กนิดเดียว'],['','แต่งตัวก็น่ารักจนไอละสายตาไม่ได้'],['','ความรู้สึกแรกที่ผุดขึ้นมาในหัวตอนนั้นคือ'],['q','‘อยากดูแลผู้หญิงคนนี้ให้ดีที่สุดเลย’'],['','เพราะหนูอุตส่าห์บินไกลมาจากขอนแก่นเพื่อมาหาไอ'],['','ไอโคตรดีใจและอยากเทคแคร์หนูให้สมกับที่หนูตั้งใจมาหาเลย'],['sig','— รักหนูนะที่ร้าก']];
-const KEEP=['ดอนเมือง','สนามบิน','ขอนแก่น','อุตส่าห์','เทคแคร์','ที่ร้าก','มากกก','น่ารัก','วินาทีแรก','เต้นแรง','สายตา','ผู้หญิง','ดีใจ','ตั้งใจ','มาเบล','นิดเดียว'];
-function chunks(s){const out=[];let w=words(s);for(let i=0;i<w.length;i++){let hit='';for(const k of KEEP){let acc='',j=i;while(j<w.length&&acc.length<k.length)acc+=w[j++];if(acc===k){hit=k;i=j-1;break}}
- const t=hit||w[i];if(/^\s+$/.test(t)){out.push(' ');continue}if(/^[’”'".,!]/.test(t)&&out.length)out[out.length-1]+=t;else if(out.length&&/[‘“—]$/.test(out[out.length-1]))out[out.length-1]+=t;else out.push(t)}return out}
-const lines=$('#lines');LINES.forEach(([c,t])=>{const p=document.createElement('p');if(c)p.className=c;(c==='sig'?[t]:chunks(t)).forEach(w=>{if(w===' '){p.append(' ');return}const s=document.createElement('span');s.textContent=w;p.append(s)});lines.append(p)});
-const LN=$$('#lines p').map(el=>({el,w:[...el.children],y:0,h:0,k:-1,q:el.className==='q',b:el.textContent.includes('เต้นแรง'),pl:el.textContent.includes('สนามบิน')}));
 
 /* ---------- the quiz itself ---------- */
 const QS=[
@@ -913,14 +893,14 @@ function fit(){VW=innerWidth;VH=innerHeight;CH=cv.clientHeight||VH;if(G)G.resize
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lostAt=performance.now()});cv.addEventListener('webglcontextrestored',()=>{lostAt=0;world()});let lostAt=0;
 
 /* ---------- one day, as keyframes along the scroll ---------- */
-const KF={p:[0,.5,1,1.5,2,3,4,5],tod:[3,3.3,3.78,4.02,4.5,5.05,5.15,6],alt:[.40,.35,.20,.125,.05,-.08,-.1,-.4],y:[2.07,6.3,4.7,3.5,2.9,2.4,2.4,2.8],z:[0,-12.5,-25,-43,-61,-84,-92,-114],pitch:[.085,-.10,.17,.26,.25,.12,.12,.235],
- dof:[0,0,0,0,0,.95,.95,0],dim:[0,0,.20,.24,.20,.16,.12,0],cloud:[1,.95,.8,.75,.8,.8,.8,.95],fire:[0,0,0,0,.12,1,1,.75],dust:[1,1,.7,.5,.2,0,0,0],petals:[.6,.5,.35,.45,.35,.12,.12,.35],moonAlt:[.0,.0,.0,.0,.0,.02,.10,.405],moon:[0,0,0,0,0,0,0,1],sunR:[.044,.044,.05,.056,.062,.062,.06,.06],hero:[1,1,0,0,0,0,0,0]};
+const KF={p:[0,.5,1,1.5,2,3,4,5],tod:[3,3.15,3.45,3.9,4.4,5.05,5.15,6],alt:[.40,.37,.28,.155,.05,-.08,-.1,-.4],y:[2.07,4.3,6.3,5.1,3.7,2.4,2.4,2.8],z:[0,-4.5,-12.5,-22,-31,-44,-52,-74],pitch:[.085,-.02,-.08,.08,.22,.12,.12,.235],
+ dof:[0,0,0,0,.1,.95,.95,0],dim:[0,0,0,.04,.10,.16,.12,0],cloud:[1,.95,.85,.75,.8,.8,.8,.95],fire:[0,0,0,0,.12,1,1,.75],dust:[1,1,.8,.5,.2,0,0,0],petals:[.6,.5,.4,.45,.35,.12,.12,.35],moonAlt:[.0,.0,.0,.0,.0,.02,.10,.405],moon:[0,0,0,0,0,0,0,1],sunR:[.044,.044,.05,.056,.062,.062,.06,.06],hero:[1,1,0,0,0,0,0,0]};
 const spl=(xs,ys)=>{const n=xs.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((ys[i+1]-ys[i])/(xs[i+1]-xs[i]));m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2/(1/d[i-1]+1/d[i]);
  return x=>{if(x<=xs[0])return ys[0];if(x>=xs[n-1])return ys[n-1];let i=0;while(x>xs[i+1])i++;const h=xs[i+1]-xs[i],t=(x-xs[i])/h,u=t*t,v=u*t;return (2*v-3*u+1)*ys[i]+(v-2*u+t)*h*m[i]+(-2*v+3*u)*ys[i+1]+(v-u)*h*m[i+1]}};
 const AT={};for(const k in KF)if(k!=='p')AT[k]=spl(KF.p,KF[k]);
 let anchors=[[0,0]],maxS=1;
-function measure(){const top=e=>e.getBoundingClientRect().top+scrollY,l=$('#letter'),g=$('#game'),f=$('#finale'),lt=top(l),lh=l.offsetHeight,gt=top(g),gh=g.offsetHeight,ft=top(f);maxS=Math.max(1,root.scrollHeight-VH);
- const a=[[0,0],[lt+.13*VH,1],[lt+lh-.80*VH,2],[gt-.06*VH,3],[gt+gh-.92*VH,4],[Math.min(ft,maxS),5]];for(let i=1;i<a.length;i++)a[i][0]=Math.max(a[i][0],a[i-1][0]+1);anchors=a;LN.forEach(o=>{o.y=top(o.el);o.h=o.el.offsetHeight})}
+function measure(){const top=e=>e.getBoundingClientRect().top+scrollY,g=$('#game'),f=$('#finale'),gt=top(g),gh=g.offsetHeight,ft=top(f);maxS=Math.max(1,root.scrollHeight-VH);
+ const a=[[0,0],[gt-.06*VH,3],[gt+gh-.92*VH,4],[Math.min(ft,maxS),5]];for(let i=1;i<a.length;i++)a[i][0]=Math.max(a[i][0],a[i-1][0]+1);anchors=a}
 const progress=y=>{const a=anchors;if(y<=0)return 0;for(let i=0;i<a.length-1;i++)if(y<a[i+1][0])return lerp(a[i][1],a[i+1][1],(y-a[i][0])/(a[i+1][0]-a[i][0]));return 5};
 
 /* ---------- state ---------- */
@@ -928,7 +908,7 @@ let T=0,last=0,P=0,opened=false,t0=1e9,rise=0,riseTo=0,auto=false,drag=null,wave
 const LV=[1.75,1.35,1];let lv=0,base=0,settled=false,skip=0,ready=false;const sharp=i=>{lv=i;SC=LV[i];G.resize(VW,CH,Math.min(SC,(devicePixelRatio||1)*1.01))};
 const look={x:0,y:0,tx:0,ty:0,on:-9},tap=[0,0,0,0],tweens=[];
 const tween=(dur,fn,ease=t=>t,delay=0,done)=>{tweens.push({a:T+delay,d:dur,fn,ease,done})};
-let fwave=.22,awake=false,riseS=-1,heart=0,heartD=0,show=false,hp=0,holding=false,beatT=-9,planeT=-9,qBurst=false,glow=0,slow=0,frames=0;
+let fwave=.22,awake=false,riseS=-1,heart=0,heartD=0,show=false,hp=0,holding=false,beatT=-9,glow=0,slow=0,frames=0;
 const EXTRA=[[-.37,-2.0,1.29,.27,.21,.3],[.40,-2.1,1.22,.29,.73,.7],[.03,-1.85,1.12,.25,.5,.1]];
 
 /* ---------- cover: pull the sun up ---------- */
@@ -958,13 +938,13 @@ document.addEventListener('click',e=>{if(!G||!opened||e.target.closest('button,i
 const moonP=$('#moonP');let moonK=-1;function corner(k){k=Math.round(clamp(k,.04,1)*60)/60;if(k===moonK)return;moonK=k;const r=14,x=r*(1-2*k);moonP.setAttribute('d',`M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${Math.abs(x).toFixed(2)} ${r} 0 0 ${x>0?0:1} 0 ${-r}Z`)}
 
 /* ---------- each frame ---------- */
-const arch=$('#arch'),camAt=[0,2.55,0];let idle=false;
+const camAt=[0,2.55,0];let idle=false;
 function frame(now){requestAnimationFrame(frame);if(document.hidden)return;const raw=last?now-last:16;last=now;const dt=clamp(raw/1000,.001,.1);T+=dt;
  for(let i=tweens.length-1;i>=0;i--){const w=tweens[i];if(T<w.a)continue;const k=clamp((T-w.a)/w.d);w.fn(w.ease(k));if(k>=1){tweens.splice(i,1);w.done&&w.done()}}
  if(!opened&&!auto)rise+=(riseTo-rise)*(1-Math.exp(-dt*16));
  const y=Math.max(0,scrollY),pt=opened?progress(y):0;P=RM?Math.round(pt):P+(pt-P)*(1-Math.exp(-dt*6.5));if(Math.abs(pt-P)<.0005)P=pt;
  if(opened)mixFor(P);else if(Math.abs(rise-riseS)>.012){riseS=rise;Snd.mix({cut:lerp(420,5200,rise),pad:.55+.25*rise,arp:clamp(rise*1.5-.3)*.7,bass:clamp(rise*1.5-.5)*.8,cric:.8*(1-rise),bird:rise>.6?.8:0},.3)}root.classList.toggle('moving',y>VH*.07);
- readLines(y);holdStep(dt);FX.step(dt);revealStep(dt);corner(opened?clamp(y/maxS):0);
+ holdStep(dt);FX.step(dt);revealStep(dt);corner(opened?clamp(y/maxS):0);
  if(flat||!G)return;if(lostAt){if(performance.now()-lostAt>6000)goFlat();return}
  /* keep it smooth: give up sharpness before frames, and take it back if that did not help (Low Power Mode is capped at 30) */
  if(raw<200&&!settled&&T>1){slow+=raw;if(++frames>=50){const m=slow/frames;slow=frames=0;if(m<=21)base=0;else{base=base||m;if(lv<2)sharp(lv+1);else{settled=true;if(m>base*.9&&m<38)sharp(0)}}}}
@@ -979,20 +959,13 @@ function frame(now){requestAnimationFrame(frame);if(document.hidden)return;const
  S.wave=lerp(wave,Math.min(wave,fwave),sst(4.02,4.5,p));S.hero=clamp((wave-.14)/.95);S.heroPos=[0,-3.1];S.heroH=1.18;S.heroR=S.hero||!opened?(S.z>-2.2?.40:0):0;if(S.z<=-1.2)S.heroR=0;
  S.extra=S.z>-.9?EXTRA.map(([x,z,h,R,r,w],i)=>({q:0,x:x*Math.min(1.7,G.cam.tx/.309),z,h,R,o:clamp((wave-.10-.16*i)/.95),r,w})):[];if(S.z>-2.2&&S.heroR===0&&S.z>-1.2)S.heroR=.4;
  if(opened&&p<1.25&&G.nameK){const vis=26*Math.max(Math.tan(.3),Math.tan(.525)*VW/CH);S.nameW=clamp(vis*.885,3,11);S.namePos=[0,1.97+G.hgt(0,-13),-13];S.name=Array.from({length:G.nameK},(_,i)=>{const t=T-t0-.35-i*.17;if(RM)return [0,0,1,1];if(t<=0)return [-3,0,0,0];const s=spring(t);return [(1-s)*-2.6,(1-s)*(i%2?.3:-.3),Math.min(1,t*4),clamp((t-.3)/1.5)]})}
- const pa=(T-planeT)/11;S.plane=pa>=0&&pa<=1&&p<2.7?pa:-1;S.planeY=.30;
  S.moon=sst(4.05,4.55,p);S.moonR=.132+.006*glow;S.bloom=1+glow*.32+(opened&&T-t0<3?(1-(T-t0)/3)*.35:0);if(S.dof>.3){S.bokeh=1;S.focus=1.1}else S.dof=Math.max(0,S.dof);
- S.rise=glow*6;S.petals=clamp(S.petals+glow*.6+(qBurst?.3:0));S.wind=1+glow*.8;
+ S.rise=glow*6;S.petals=clamp(S.petals+glow*.6);S.wind=1+glow*.8;
  if(heart>0){const m=G.sunDir(S.moonAlt,0);S.heart=heart;S.heartD=heartD;S.heartPos=[camAt[0]+m[0]*10,camAt[1]+m[1]*10-.05,camAt[2]+m[2]*10];const b=(T-beatT);S.beat=b<1.2?Math.exp(-b*4)*Math.abs(Math.sin(b*9)):0}
  if(S.dof>.6&&Math.abs(pt-P)<.003){idle=!idle;if(idle)return}
  G.draw(S);if(!ready){ready=true;root.classList.add('ready')}
  const q=G.project(G.sunDir(S.alt,0)),x=q[0]*VW,sy=q[1]*CH;
- if(!opened){const a=G.project(G.sunDir(altOf(0),0)),b=G.project(G.sunDir(altOf(1),0));sunPx=[x,a[1]*CH,(b[1]-a[1])*CH];sun.style.transform=`translate(${(x-VW/2).toFixed(1)}px,${(sy-VH*.48).toFixed(1)}px)`}
- if(p<1.05){const w=Math.min(VW*.86,420,(sy-20)*2.42),o=clamp(1-p*3.2);arch.style.width=w.toFixed(0)+'px';arch.style.transform=`translate(${(x-w/2).toFixed(1)}px,${(sy-w*150/340).toFixed(1)}px)`;arch.style.opacity=o;arch.style.visibility=o>0?'':'hidden'}else if(arch.style.visibility!=='hidden')arch.style.visibility='hidden'}
-
-/* ---------- the letter lights up as she reads ---------- */
-function readLines(y){if(!opened&&!flat)return;for(const o of LN){const a=(VH*.93-(o.y-y))/(VH*.34+o.h*.6),k=clamp(a),x=clamp((o.y+o.h-y-34)/80);if(x!==o.x){o.x=x;o.el.style.opacity=x.toFixed(2)}if(k===o.k)continue;if(o.k<=0&&k>0&&o.pl)planeT=T;
-  if(o.q&&o.k<.82&&k>=.82&&!o.fired){o.fired=1;const r=o.el.getBoundingClientRect();FX.burst(VW/2,r.top+r.height/2,RM?8:54,{v:820,lift:190});Snd.good(3);beatT=T;qBurst=true;setTimeout(()=>qBurst=false,4000)}if(o.b&&o.k<.5&&k>=.5&&!o.fired){o.fired=1;Snd.beat();setTimeout(()=>Snd.beat(),820);o.el.animate&&!RM&&o.el.animate([{transform:'scale(1)'},{transform:'scale(1.07)'},{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:620,iterations:2})}
-  o.k=k;const n=o.w.length;o.w.forEach((w,i)=>{const e=clamp(k*(n+2.5)-i)/1,z=e*e*(3-2*e);w.style.opacity=(.10+.90*z).toFixed(3);w.style.transform=z>=1||RM?'none':`translateY(${((1-z)*14).toFixed(1)}px)`})}}
+ if(!opened){const a=G.project(G.sunDir(altOf(0),0)),b=G.project(G.sunDir(altOf(1),0));sunPx=[x,a[1]*CH,(b[1]-a[1])*CH];sun.style.transform=`translate(${(x-VW/2).toFixed(1)}px,${(sy-VH*.48).toFixed(1)}px)`}}
 
 /* ================= the memory-card game ================= */
 const gate=$('#gate'),nm=$('#nm'),play=$('#play'),endB=$('#end'),tray=$('#tray'),qcard=$('#qcard'),opts=$('#opts'),pop=$('#pop'),mc=$('#mc'),next=$('#next');
@@ -1060,7 +1033,7 @@ if(window.ResizeObserver)new ResizeObserver(()=>{VH=innerHeight;measure()}).obse
 /* a new version of the page keeps her place */
 function resume(g){({player,qi,score,streak,got}=g);DB.cur=g.cur;gate.hidden=true;tray.innerHTML=QS.map((_,i)=>`<li aria-label="ใบที่ ${i+1}" class="${i<qi?(got[i]?'win':'got'):''}">${i<qi?artHTML(i):''}</li>`).join('');if(qi<QS.length){play.hidden=false;ask()}else finish()}
 function start(d){d=d||{};const go=()=>{world();if(d.opened){opened=true;t0=-99;wave=7.5;root.classList.add('up');cover.remove();body.classList.remove('lock')}requestAnimationFrame(frame);if(flat)root.classList.add('up');if(d.nm)nm.value=d.nm;if(d.g)resume(d.g);if(d.opened&&d.y)setTimeout(()=>{measure();scrollTo(0,d.y)},80)};
- const f=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load(`800 200px ${FONT}`,'รักมาเบล'),document.fonts.load(`700 20px ${FONT}`,'Happy มาเบล')]),new Promise(r=>setTimeout(r,2600))]).catch(()=>{}):Promise.resolve();f.then(go,go);
+ const f=document.fonts&&document.fonts.load?Promise.race([Promise.all([document.fonts.load(`800 200px ${FONT}`,'รักมาเบล'),document.fonts.load(`700 20px ${FONT}`,'มาเบล 0')]),new Promise(r=>setTimeout(r,2600))]).catch(()=>{}):Promise.resolve();f.then(go,go);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(G&&document.fonts.check(`800 20px ${FONT}`,'มา')){letters();measure()}})}
 window.claude?.hot?.snapshot(()=>({opened,y:scrollY,nm:nm.value,g:gate.hidden?{player,qi,score,streak,got,cur:DB.cur}:null}));window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
